@@ -3144,7 +3144,10 @@ function renderTimeline(_retry = 0) {
   const COL_W = 82, GAP = 6, PAD = 2;
   // Markers: app releases (version_releases.csv), FaceKom SDK first-seen, FaceKom backend rollouts.
   // Markers of the same day sit side by side (line +8px each) with their chips stacked.
-  const markers = releases.filter(r => r.date).map(r => ({ dk: r.date.trim(), cls: '', label: `v${r.version}` }));
+  // Inactive rows get no line: an auto-registered, unreleased version (its date is the day the
+  // collector first saw it, not a release) or an archived one the page doesn't offer anyway.
+  const markers = releases.filter(r => r.date && String(r.active).trim() !== '0')
+    .map(r => ({ dk: r.date.trim(), cls: '', label: `v${r.version}` }));
   // SDK: first day each SDK version appears in the traffic this chart shows (same global filters —
   // so PROD by default, not a pre-release test run).
   const sdkFirstDay = new Map();
