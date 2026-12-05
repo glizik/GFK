@@ -1,6 +1,6 @@
 rank,issue_name,nserror_domain,nserror_code,issue_id,variants_total,events_total,users_total,processed_events,analysed_events,last_scraped
-1,hu.microsec.eszigno.mobile.SelfServiceRuntimeError (30802),hu.microsec.eszigno.mobile.SelfServiceRuntimeError,30802,375f541612241dfd5d28d6971006722b,,2,2,12,,2026-12-03T07:50:13.907Z
-2,hu.microsec.eszigno.mobile.SelfServiceRuntimeError (30803),hu.microsec.eszigno.mobile.SelfServiceRuntimeError,30803,4966be620a4dc2d6ab6e89f2ada03ad1,,2,2,21,,2026-12-03T07:50:13.907Z
-3,hu.microsec.eszigno.mobile.SelfServiceRuntimeError (30804),hu.microsec.eszigno.mobile.SelfServiceRuntimeError,30804,19218d62085d6d51babe097b9f9fdc49,,1,1,2,,2026-12-03T07:50:13.907Z
-4,FaceKom stopAndClear (0),FaceKom stopAndClear,0,1a18a78cdd74412d791e86041df037b2,,1,1,22,,2026-12-03T07:50:13.907Z
-5,FaceKom handleFlow (0),FaceKom handleFlow,0,84aa5f3ba2ddf1319562d8c3251f336b,,1,1,1,,2026-12-03T07:50:13.907Z
+1,hu.microsec.eszigno.mobile.SelfServiceRuntimeError (30802),hu.microsec.eszigno.mobile.SelfServiceRuntimeError,30802,375f541612241dfd5d28d6971006722b,,2,2,12,,2026-12-05T23:10:14.958Z
+2,hu.microsec.eszigno.mobile.SelfServiceRuntimeError (30803),hu.microsec.eszigno.mobile.SelfServiceRuntimeError,30803,4966be620a4dc2d6ab6e89f2ada03ad1,,2,2,21,,2026-12-05T23:10:14.958Z
+3,hu.microsec.eszigno.mobile.SelfServiceRuntimeError (30804),hu.microsec.eszigno.mobile.SelfServiceRuntimeError,30804,19218d62085d6d51babe097b9f9fdc49,,1,1,2,,2026-12-05T23:10:14.958Z
+4,FaceKom stopAndClear (0),FaceKom stopAndClear,0,1a18a78cdd74412d791e86041df037b2,,1,1,22,,2026-12-05T23:10:14.958Z
+5,FaceKom handleFlow (0),FaceKom handleFlow,0,84aa5f3ba2ddf1319562d8c3251f336b,,1,1,1,,2026-12-05T23:10:14.958Z

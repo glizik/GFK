@@ -1,5 +1,1042 @@
 {
-  "generated": "2026-12-03T07:50:17.626Z",
+  "generated": "2026-12-05T23:10:19.509Z",
   "note": "FaceKom FATAL Crashlytics issues of the active versions — built by build-data.js from the collector crash pass (COLLECT_CRASHES=1).",
-  "issues": []
+  "issues": [
+    {
+      "issue_id": "c1f6d36aeb7c105a32015504776adff5",
+      "title": "LogUtility.printMessageForCategoryWithName — SIGABRT (pointer being freed was not allocated)",
+      "symbol": "$s10FaceKomSDK10LogUtilityO31printMessageForCategoryWithName33_04289EABA36EE90C50B2032891F9CBBDLL_5level5items9separator10terminator011shouldLocalD00v6RemoteD0ySS_AA0D5LevelOypdS2SS2btFZTf4nnnndnnd_n",
+      "blame": "FaceKomSDK",
+      "exception": "SIGABRT (ABORT)",
+      "fatal_message": "abort() called",
+      "diagnosis": "Memory corruption while LogUtility appends to a shared log String (called from SocketIOManager.handleReceivedData on a Socket.IO ack, main thread). malloc \"pointer being freed was not allocated\" in a String append = a data race: the SDK log buffer is mutated from several threads (WebRTC / socket callbacks) without a lock. SDK-side, not backend; fix = make LogUtility thread-safe.",
+      "events_total": 1,
+      "users_total": 1,
+      "version_range": "3.9.0",
+      "app_version": "3.9.0 (2853)",
+      "console_url": "https://console.firebase.google.com/project/webszigno-dev-1532086359290/crashlytics/app/ios:hu.microsec.eszigno.mobile/issues/c1f6d36aeb7c105a32015504776adff5?time=90d&versions=&types=crash",
+      "events": [
+        {
+          "event_id": "2293814197279545796",
+          "session_id_base": "5221dfe5584c4fd78461bfba3e81bf83",
+          "facekom_session": "ebbaffb8-de8b-40a7-931b-ed14775ffc43",
+          "app_version": "3.9.0 (2853)",
+          "os_version": "iOS 18.7.8",
+          "model": "iPhone 15",
+          "date": "Dec 4, 2026, 9:50:35 AM",
+          "crashed_step": "voice",
+          "console_url": "https://console.firebase.google.com/project/webszigno-dev-1532086359290/crashlytics/app/ios:hu.microsec.eszigno.mobile/issues/c1f6d36aeb7c105a32015504776adff5?time=90d&versions=&types=crash&sessionEventKey=5221dfe5584c4fd78461bfba3e81bf83_2293814197279545796",
+          "stack_trace": [
+            {
+              "i": 0,
+              "module": "libsystem_kernel.dylib",
+              "symbol": "__pthread_kill + 8"
+            },
+            {
+              "i": 1,
+              "module": "libsystem_pthread.dylib",
+              "symbol": "pthread_kill + 268"
+            },
+            {
+              "i": 2,
+              "module": "libsystem_c.dylib",
+              "symbol": "abort + 124"
+            },
+            {
+              "i": 3,
+              "module": "libsystem_malloc.dylib",
+              "symbol": "malloc_vreport + 892"
+            },
+            {
+              "i": 4,
+              "module": "libsystem_malloc.dylib",
+              "symbol": "malloc_report + 64"
+            },
+            {
+              "i": 5,
+              "module": "libsystem_malloc.dylib",
+              "symbol": "___BUG_IN_CLIENT_OF_LIBMALLOC_POINTER_BEING_FREED_WAS_NOT_ALLOCATED + 32"
+            },
+            {
+              "i": 6,
+              "module": "libswiftCore.dylib",
+              "symbol": "_swift_release_dealloc + 56"
+            },
+            {
+              "i": 7,
+              "module": "libswiftCore.dylib",
+              "symbol": "bool swift::RefCounts<swift::RefCountBitsT<(swift::RefCountInlinedness)1>>::doDecrementSlow<(swift::PerformDeinit)1>(swift::RefCountBitsT<(swift::RefCountInlinedness)1>, unsigned int) + 152"
+            },
+            {
+              "i": 8,
+              "module": "libswiftCore.dylib",
+              "symbol": "_StringGuts.prepareForAppendInPlace(totalCount:otherUTF8Count:) + 316"
+            },
+            {
+              "i": 9,
+              "module": "libswiftCore.dylib",
+              "symbol": "_StringGuts.append(_:) + 172"
+            },
+            {
+              "i": 10,
+              "module": "FaceKomSDK",
+              "symbol": "$s10FaceKomSDK10LogUtilityO31printMessageForCategoryWithName33_04289EABA36EE90C50B2032891F9CBBDLL_5level5items9separator10terminator011shouldLocalD00v6RemoteD0ySS_AA0D5LevelOypdS2SS2btFZTf4nnnndnnd_n + 1508"
+            },
+            {
+              "i": 11,
+              "module": "FaceKomSDK",
+              "symbol": "$s10FaceKomSDK15SocketIOManagerC5emitd5event4data11onCompleted0I5ErroryAA0D5EventO_ypdyxcyAA0abK0OctSeRzlFyyXEfU_ + 308"
+            },
+            {
+              "i": 12,
+              "module": "FaceKomSDK",
+              "symbol": "$s10FaceKomSDK15SocketIOManagerC5emitd5event4data11onCompleted0I5ErroryAA0D5EventO_ypdyxcyAA0abK0OctSeRzlFyyXEfU_TA + 40"
+            },
+            {
+              "i": 13,
+              "module": "FaceKomSDK",
+              "symbol": "$s10FaceKomSDK13FKSelfServiceC5EventOytIegnr_AEIegn_TRTA + 20"
+            },
+            {
+              "i": 14,
+              "module": "FaceKomSDK",
+              "symbol": "$sIeg_IyB_TR + 20"
+            },
+            {
+              "i": 15,
+              "module": "libdispatch.dylib",
+              "symbol": "_dispatch_client_callout + 16"
+            },
+            {
+              "i": 16,
+              "module": "libdispatch.dylib",
+              "symbol": "_dispatch_lane_barrier_sync_invoke_and_complete + 56"
+            },
+            {
+              "i": 17,
+              "module": "FaceKomSDK",
+              "symbol": "$s10FaceKomSDK15SocketIOManagerC5emitd5event4data11onCompleted0I5ErroryAA0D5EventO_ypdyxcyAA0abK0OctSeRzlF + 324"
+            },
+            {
+              "i": 18,
+              "module": "FaceKomSDK",
+              "symbol": "$s10FaceKomSDK15SocketIOManagerCAA07ISocketE0A2aDP5emitd5event4data11onCompleted0J5ErroryAA0D5EventO_ypdyqd__cyAA0abL0OctSeRd__lFTW + 32"
+            },
+            {
+              "i": 19,
+              "module": "FaceKomSDK",
+              "symbol": "$s10FaceKomSDK13FKSelfServiceC5start4dataAA15FKResponseStartVypSg_tYaKFyScCyAGs5Error_pGXEfU_ + 560"
+            },
+            {
+              "i": 20,
+              "module": "libswift_Concurrency.dylib",
+              "symbol": "closure #1 in withCheckedContinuation<A>(isolation:function:_:) + 100"
+            },
+            {
+              "i": 21,
+              "module": "libswift_Concurrency.dylib",
+              "symbol": "withCheckedThrowingContinuation<A>(isolation:function:_:) + 152"
+            },
+            {
+              "i": 22,
+              "module": "libswift_Concurrency.dylib",
+              "symbol": "swift::runJobInEstablishedExecutorContext(swift::Job*) + 292"
+            },
+            {
+              "i": 23,
+              "module": "libswift_Concurrency.dylib",
+              "symbol": "swift_job_runImpl(swift::Job*, swift::SerialExecutorRef) + 156"
+            },
+            {
+              "i": 24,
+              "module": "libdispatch.dylib",
+              "symbol": "_dispatch_root_queue_drain + 364"
+            },
+            {
+              "i": 25,
+              "module": "libdispatch.dylib",
+              "symbol": "_dispatch_worker_thread2 + 156"
+            },
+            {
+              "i": 26,
+              "module": "libsystem_pthread.dylib",
+              "symbol": "_pthread_wqthread + 232"
+            },
+            {
+              "i": 27,
+              "module": "libsystem_pthread.dylib",
+              "symbol": "start_wqthread + 8"
+            }
+          ],
+          "breadcrumbs": [
+            {
+              "ts": "09:30:01",
+              "type": "screen",
+              "msg": "EULAScreen"
+            },
+            {
+              "ts": "09:30:03",
+              "type": "screen",
+              "msg": "LoginStartScreen"
+            },
+            {
+              "ts": "09:30:15",
+              "type": "screen",
+              "msg": "LoginSelectorScreen"
+            },
+            {
+              "ts": "09:31:06",
+              "type": "screen",
+              "msg": "AuthNoticeScreen"
+            },
+            {
+              "ts": "09:34:05",
+              "type": "screen",
+              "msg": "LoginStartScreen"
+            },
+            {
+              "ts": "09:34:05",
+              "type": "screen",
+              "msg": "VideoUserAgreementsScreen"
+            },
+            {
+              "ts": "09:34:07",
+              "type": "screen",
+              "msg": "VideoAssistanceScreen"
+            },
+            {
+              "ts": "09:34:11",
+              "type": "log",
+              "msg": "FaceKom started from: Logged out videoId"
+            },
+            {
+              "ts": "09:34:11",
+              "type": "log",
+              "msg": "FaceKom started with assistance: false"
+            },
+            {
+              "ts": "09:34:12",
+              "type": "screen",
+              "msg": "VideoIntroScreen"
+            },
+            {
+              "ts": "09:35:06",
+              "type": "log-ok",
+              "msg": "FaceKom ID Verified, document type: id-card"
+            },
+            {
+              "ts": "09:35:06",
+              "type": "screen",
+              "msg": "IdVerificationScreen"
+            },
+            {
+              "ts": "09:36:01",
+              "type": "log",
+              "msg": "FaceKom SelfService started"
+            },
+            {
+              "ts": "09:36:02",
+              "type": "log-ok",
+              "msg": "FaceKom getSettings success"
+            },
+            {
+              "ts": "09:36:02",
+              "type": "log",
+              "msg": "FaceKom status changed: connecting"
+            },
+            {
+              "ts": "09:36:02",
+              "type": "log-ok",
+              "msg": "FaceKom connectSocket success"
+            },
+            {
+              "ts": "09:36:02",
+              "type": "log-ok",
+              "msg": "FaceKom status changed: connected"
+            },
+            {
+              "ts": "09:36:02",
+              "type": "screen",
+              "msg": "SelfServiceViewController"
+            },
+            {
+              "ts": "09:36:02",
+              "type": "log-ok",
+              "msg": "Facekom flow successfully started, Listening..."
+            },
+            {
+              "ts": "09:36:02",
+              "type": "log-ok",
+              "msg": "FaceKom auth success"
+            },
+            {
+              "ts": "09:36:02",
+              "type": "log",
+              "msg": "FaceKom nextStep: custom(type: \"voice-liveness-check\", data: FaceKomSDK.FKSelfService.Step.SData(retry: Optional(false), isRequired: true, additionalData: Optional([\"voiceLivenessCheckNumber\": 4059, \"startVideo\": 1]), availableStreamIDs: nil, maxRetryNumber: nil))"
+            },
+            {
+              "ts": "09:36:02",
+              "type": "log",
+              "msg": "FaceKom capture consent shown"
+            },
+            {
+              "ts": "09:37:03",
+              "type": "log",
+              "msg": "FaceKom capture consent accepted"
+            },
+            {
+              "ts": "09:37:03",
+              "type": "screen",
+              "msg": "SelfieViewController"
+            },
+            {
+              "ts": "09:37:03",
+              "type": "log",
+              "msg": "FaceKom WebRTC started"
+            },
+            {
+              "ts": "09:37:05",
+              "type": "log",
+              "msg": "FaceKom handleNewMessageStep: detection:status:face, currentStep: voice-liveness-check"
+            },
+            {
+              "ts": "09:37:05",
+              "type": "log",
+              "msg": "FaceKom consent voice: nil, face: Optional(eSzigno.MessageStep.faceDetection)"
+            },
+            {
+              "ts": "09:37:05",
+              "type": "log-ok",
+              "msg": "FaceKom -> StepMessage: task(step: \"voice-liveness-check\", data: FaceKomSDK.FKSelfService.StepMessageDataTask(instruction: \"detection:status:face\", message: Optional(\"success\")))"
+            },
+            {
+              "ts": "09:37:08",
+              "type": "log",
+              "msg": "FaceKom handleNewMessageStep: detection:status:voice, currentStep: voice-liveness-check"
+            },
+            {
+              "ts": "09:37:08",
+              "type": "log",
+              "msg": "FaceKom consent voice: Optional(eSzigno.MessageStep.voiceDetection), face: Optional(eSzigno.MessageStep.faceDetection)"
+            },
+            {
+              "ts": "09:37:08",
+              "type": "log-ok",
+              "msg": "FaceKom -> StepMessage: task(step: \"voice-liveness-check\", data: FaceKomSDK.FKSelfService.StepMessageDataTask(instruction: \"detection:status:voice\", message: Optional(\"success\")))"
+            },
+            {
+              "ts": "09:37:22",
+              "type": "log",
+              "msg": "FaceKom nextStep: custom(type: \"deepfake-detection\", data: FaceKomSDK.FKSelfService.Step.SData(retry: Optional(false), isRequired: true, additionalData: nil, availableStreamIDs: nil, maxRetryNumber: nil))"
+            },
+            {
+              "ts": "09:37:23",
+              "type": "log",
+              "msg": "FaceKom handleNewMessageStep: detection:status:face, currentStep: deepfake-detection"
+            },
+            {
+              "ts": "09:37:23",
+              "type": "log",
+              "msg": "FaceKom consent face: Optional(eSzigno.MessageStep.faceDetection), card: nil"
+            },
+            {
+              "ts": "09:37:23",
+              "type": "log-ok",
+              "msg": "FaceKom -> StepMessage: task(step: \"deepfake-detection\", data: FaceKomSDK.FKSelfService.StepMessageDataTask(instruction: \"detection:status:face\", message: Optional(\"success\")))"
+            },
+            {
+              "ts": "09:37:54",
+              "type": "log",
+              "msg": "FaceKom nextStep: customerPortrait(data: FaceKomSDK.FKSelfService.Step.SData(retry: Optional(false), isRequired: true, additionalData: nil, availableStreamIDs: nil, maxRetryNumber: nil))"
+            },
+            {
+              "ts": "09:38:39",
+              "type": "log",
+              "msg": "FaceKom nextStep: idFront(idType: FaceKomSDK.FKUserData.IDCardType.identityCard, data: FaceKomSDK.FKSelfService.Step.SData(retry: Optional(false), isRequired: true, additionalData: Optional([\"stopVideo\": 1]), availableStreamIDs: nil, maxRetryNumber: nil))"
+            },
+            {
+              "ts": "09:38:40",
+              "type": "log",
+              "msg": "FaceKom stopStream"
+            },
+            {
+              "ts": "09:38:40",
+              "type": "screen",
+              "msg": "IdCardViewController"
+            },
+            {
+              "ts": "09:40:14",
+              "type": "log",
+              "msg": "FaceKom nextStep: idBack(idType: FaceKomSDK.FKUserData.IDCardType.identityCard, data: FaceKomSDK.FKSelfService.Step.SData(retry: Optional(false), isRequired: true, additionalData: nil, availableStreamIDs: nil, maxRetryNumber: nil))"
+            },
+            {
+              "ts": "09:40:36",
+              "type": "log",
+              "msg": "FaceKom nextStep: hologram(data: FaceKomSDK.FKSelfService.Step.SData(retry: Optional(false), isRequired: true, additionalData: Optional([\"startVideo\": 1]), availableStreamIDs: nil, maxRetryNumber: nil))"
+            },
+            {
+              "ts": "09:40:36",
+              "type": "log",
+              "msg": "FaceKom info shown"
+            },
+            {
+              "ts": "09:40:36",
+              "type": "screen",
+              "msg": "InfoViewController"
+            },
+            {
+              "ts": "09:40:50",
+              "type": "log",
+              "msg": "FaceKom info ready, buttons shown"
+            },
+            {
+              "ts": "09:40:58",
+              "type": "log",
+              "msg": "FaceKom info accepted"
+            },
+            {
+              "ts": "09:40:58",
+              "type": "log",
+              "msg": "FaceKom info finished, presenting hologram"
+            },
+            {
+              "ts": "09:40:58",
+              "type": "log",
+              "msg": "FaceKom hologram screen appeared"
+            },
+            {
+              "ts": "09:40:58",
+              "type": "screen",
+              "msg": "IdCardViewController"
+            },
+            {
+              "ts": "09:40:58",
+              "type": "screen",
+              "msg": "SelfServiceViewController"
+            },
+            {
+              "ts": "09:40:58",
+              "type": "screen",
+              "msg": "HologramViewController"
+            },
+            {
+              "ts": "09:40:58",
+              "type": "log",
+              "msg": "FaceKom WebRTC started"
+            },
+            {
+              "ts": "09:41:04",
+              "type": "log",
+              "msg": "FaceKom instruction: Nem érzékelhető okmány!"
+            },
+            {
+              "ts": "09:41:07",
+              "type": "log",
+              "msg": "FaceKom instruction: Nem érzékelhető okmány!"
+            },
+            {
+              "ts": "09:41:10",
+              "type": "log",
+              "msg": "FaceKom instruction: Nem érzékelhető okmány!"
+            },
+            {
+              "ts": "09:41:13",
+              "type": "log",
+              "msg": "FaceKom instruction: Nem érzékelhető okmány!"
+            },
+            {
+              "ts": "09:41:16",
+              "type": "log",
+              "msg": "FaceKom instruction: Nem érzékelhető okmány!"
+            },
+            {
+              "ts": "09:41:19",
+              "type": "log",
+              "msg": "FaceKom instruction: Nem érzékelhető okmány!"
+            },
+            {
+              "ts": "09:41:22",
+              "type": "log",
+              "msg": "FaceKom instruction: Nem érzékelhető okmány!"
+            },
+            {
+              "ts": "09:41:25",
+              "type": "log",
+              "msg": "FaceKom instruction: Nem érzékelhető okmány!"
+            },
+            {
+              "ts": "09:41:28",
+              "type": "log",
+              "msg": "FaceKom instruction: Nem érzékelhető okmány!"
+            },
+            {
+              "ts": "09:41:29",
+              "type": "log",
+              "msg": "FaceKom nextStep: custom(type: \"id-back-video\", data: FaceKomSDK.FKSelfService.Step.SData(retry: Optional(false), isRequired: true, additionalData: nil, availableStreamIDs: nil, maxRetryNumber: nil))"
+            },
+            {
+              "ts": "09:41:42",
+              "type": "log",
+              "msg": "FaceKom hologram idBackReady, requesting next step"
+            },
+            {
+              "ts": "09:41:43",
+              "type": "error",
+              "msg": "FaceKom failed state: Optional({\nreason = \"incomplete-hologram-video\";\n})"
+            },
+            {
+              "ts": "09:41:43",
+              "type": "log",
+              "msg": "FaceKom session ended, report early"
+            },
+            {
+              "ts": "09:41:43",
+              "type": "error",
+              "msg": "FaceKom nextStep: end(status: \"failed\", additionalData: Optional({\nreason = \"incomplete-hologram-video\";\n}))"
+            },
+            {
+              "ts": "09:41:43",
+              "type": "error",
+              "msg": "FaceKom failed state: Optional({\nreason = \"incomplete-hologram-video\";\n})"
+            },
+            {
+              "ts": "09:41:43",
+              "type": "error",
+              "msg": "Facekom végzett failed(title: nil, subtitle: nil, message: nil) státusszal."
+            },
+            {
+              "ts": "09:41:43",
+              "type": "log-ok",
+              "msg": "FaceKom status changed: disconnected"
+            },
+            {
+              "ts": "09:41:43",
+              "type": "log-ok",
+              "msg": "FaceKom status changed: disconnected"
+            },
+            {
+              "ts": "09:41:43",
+              "type": "log",
+              "msg": "FaceKom stopStream"
+            },
+            {
+              "ts": "09:41:43",
+              "type": "screen",
+              "msg": "FinishViewController"
+            },
+            {
+              "ts": "09:41:54",
+              "type": "log",
+              "msg": "FaceKom finished with type: reject"
+            },
+            {
+              "ts": "09:41:54",
+              "type": "log",
+              "msg": "FaceKom user initiated closing from: end, isAlreadyClosed: true"
+            },
+            {
+              "ts": "09:41:54",
+              "type": "screen",
+              "msg": "LoginStartScreen"
+            },
+            {
+              "ts": "09:42:02",
+              "type": "screen",
+              "msg": "LoginSelectorScreen"
+            },
+            {
+              "ts": "09:42:10",
+              "type": "screen",
+              "msg": "LoginQrReaderScreen"
+            },
+            {
+              "ts": "09:43:01",
+              "type": "screen",
+              "msg": "LoginSelectorScreen"
+            },
+            {
+              "ts": "09:43:02",
+              "type": "screen",
+              "msg": "LoginStartScreen"
+            },
+            {
+              "ts": "09:43:04",
+              "type": "screen",
+              "msg": "LoginSelectorScreen"
+            },
+            {
+              "ts": "09:43:36",
+              "type": "screen",
+              "msg": "AuthNoticeScreen"
+            },
+            {
+              "ts": "09:44:02",
+              "type": "screen",
+              "msg": "LoginStartScreen"
+            },
+            {
+              "ts": "09:44:02",
+              "type": "screen",
+              "msg": "VideoUserAgreementsScreen"
+            },
+            {
+              "ts": "09:44:04",
+              "type": "screen",
+              "msg": "VideoAssistanceScreen"
+            },
+            {
+              "ts": "09:44:07",
+              "type": "screen",
+              "msg": "AssistanceAwareScreen"
+            },
+            {
+              "ts": "09:44:12",
+              "type": "log",
+              "msg": "FaceKom started from: Logged out videoId"
+            },
+            {
+              "ts": "09:44:12",
+              "type": "log",
+              "msg": "FaceKom started with assistance: true"
+            },
+            {
+              "ts": "09:44:13",
+              "type": "screen",
+              "msg": "VideoIntroScreen"
+            },
+            {
+              "ts": "09:44:24",
+              "type": "log-ok",
+              "msg": "FaceKom ID Verified, document type: id-card"
+            },
+            {
+              "ts": "09:44:25",
+              "type": "screen",
+              "msg": "IdVerificationScreen"
+            },
+            {
+              "ts": "09:44:27",
+              "type": "log",
+              "msg": "FaceKom SelfService started"
+            },
+            {
+              "ts": "09:44:27",
+              "type": "log-ok",
+              "msg": "FaceKom getSettings success"
+            },
+            {
+              "ts": "09:44:27",
+              "type": "log",
+              "msg": "FaceKom status changed: connecting"
+            },
+            {
+              "ts": "09:44:27",
+              "type": "log-ok",
+              "msg": "FaceKom connectSocket success"
+            },
+            {
+              "ts": "09:44:27",
+              "type": "log-ok",
+              "msg": "FaceKom status changed: connected"
+            },
+            {
+              "ts": "09:44:28",
+              "type": "screen",
+              "msg": "SelfServiceViewController"
+            },
+            {
+              "ts": "09:44:28",
+              "type": "log-ok",
+              "msg": "Facekom flow successfully started, Listening..."
+            },
+            {
+              "ts": "09:44:28",
+              "type": "log-ok",
+              "msg": "FaceKom auth success"
+            },
+            {
+              "ts": "09:44:28",
+              "type": "log",
+              "msg": "FaceKom nextStep: custom(type: \"voice-liveness-check\", data: FaceKomSDK.FKSelfService.Step.SData(retry: Optional(false), isRequired: true, additionalData: Optional([\"startVideo\": 1, \"voiceLivenessCheckNumber\": 8531]), availableStreamIDs: nil, maxRetryNumber: nil))"
+            },
+            {
+              "ts": "09:44:28",
+              "type": "log",
+              "msg": "FaceKom capture consent shown"
+            },
+            {
+              "ts": "09:44:46",
+              "type": "log",
+              "msg": "FaceKom capture consent accepted"
+            },
+            {
+              "ts": "09:44:46",
+              "type": "screen",
+              "msg": "SelfieViewController"
+            },
+            {
+              "ts": "09:44:46",
+              "type": "log",
+              "msg": "FaceKom WebRTC started"
+            },
+            {
+              "ts": "09:44:48",
+              "type": "log",
+              "msg": "FaceKom handleNewMessageStep: detection:status:face, currentStep: voice-liveness-check"
+            },
+            {
+              "ts": "09:44:48",
+              "type": "log",
+              "msg": "FaceKom consent voice: nil, face: Optional(eSzigno.MessageStep.faceDetection)"
+            },
+            {
+              "ts": "09:44:48",
+              "type": "log-ok",
+              "msg": "FaceKom -> StepMessage: task(step: \"voice-liveness-check\", data: FaceKomSDK.FKSelfService.StepMessageDataTask(instruction: \"detection:status:face\", message: Optional(\"success\")))"
+            },
+            {
+              "ts": "09:44:49",
+              "type": "log",
+              "msg": "FaceKom handleNewMessageStep: detection:status:voice, currentStep: voice-liveness-check"
+            },
+            {
+              "ts": "09:44:49",
+              "type": "log",
+              "msg": "FaceKom consent voice: Optional(eSzigno.MessageStep.voiceDetection), face: Optional(eSzigno.MessageStep.faceDetection)"
+            },
+            {
+              "ts": "09:44:49",
+              "type": "log-ok",
+              "msg": "FaceKom -> StepMessage: task(step: \"voice-liveness-check\", data: FaceKomSDK.FKSelfService.StepMessageDataTask(instruction: \"detection:status:voice\", message: Optional(\"success\")))"
+            },
+            {
+              "ts": "09:44:54",
+              "type": "log",
+              "msg": "FaceKom nextStep: custom(type: \"deepfake-detection\", data: FaceKomSDK.FKSelfService.Step.SData(retry: Optional(false), isRequired: true, additionalData: nil, availableStreamIDs: nil, maxRetryNumber: nil))"
+            },
+            {
+              "ts": "09:44:57",
+              "type": "log",
+              "msg": "FaceKom handleNewMessageStep: detection:status:face, currentStep: deepfake-detection"
+            },
+            {
+              "ts": "09:44:57",
+              "type": "log",
+              "msg": "FaceKom consent face: Optional(eSzigno.MessageStep.faceDetection), card: nil"
+            },
+            {
+              "ts": "09:44:57",
+              "type": "log-ok",
+              "msg": "FaceKom -> StepMessage: task(step: \"deepfake-detection\", data: FaceKomSDK.FKSelfService.StepMessageDataTask(instruction: \"detection:status:face\", message: Optional(\"success\")))"
+            },
+            {
+              "ts": "09:45:34",
+              "type": "log",
+              "msg": "FaceKom nextStep: customerPortrait(data: FaceKomSDK.FKSelfService.Step.SData(retry: Optional(false), isRequired: true, additionalData: nil, availableStreamIDs: nil, maxRetryNumber: nil))"
+            },
+            {
+              "ts": "09:46:02",
+              "type": "log",
+              "msg": "FaceKom nextStep: idFront(idType: FaceKomSDK.FKUserData.IDCardType.identityCard, data: FaceKomSDK.FKSelfService.Step.SData(retry: Optional(false), isRequired: true, additionalData: Optional([\"stopVideo\": 1]), availableStreamIDs: nil, maxRetryNumber: nil))"
+            },
+            {
+              "ts": "09:46:03",
+              "type": "log",
+              "msg": "FaceKom stopStream"
+            },
+            {
+              "ts": "09:46:03",
+              "type": "screen",
+              "msg": "IdCardViewController"
+            },
+            {
+              "ts": "09:46:31",
+              "type": "log",
+              "msg": "FaceKom nextStep: idBack(idType: FaceKomSDK.FKUserData.IDCardType.identityCard, data: FaceKomSDK.FKSelfService.Step.SData(retry: Optional(false), isRequired: true, additionalData: nil, availableStreamIDs: nil, maxRetryNumber: nil))"
+            },
+            {
+              "ts": "09:46:53",
+              "type": "log",
+              "msg": "FaceKom nextStep: hologram(data: FaceKomSDK.FKSelfService.Step.SData(retry: Optional(false), isRequired: true, additionalData: Optional([\"startVideo\": 1]), availableStreamIDs: nil, maxRetryNumber: nil))"
+            },
+            {
+              "ts": "09:46:53",
+              "type": "log",
+              "msg": "FaceKom info shown"
+            },
+            {
+              "ts": "09:46:54",
+              "type": "screen",
+              "msg": "InfoViewController"
+            },
+            {
+              "ts": "09:47:07",
+              "type": "log",
+              "msg": "FaceKom info ready, buttons shown"
+            },
+            {
+              "ts": "09:47:08",
+              "type": "log",
+              "msg": "FaceKom info accepted"
+            },
+            {
+              "ts": "09:47:09",
+              "type": "log",
+              "msg": "FaceKom info finished, presenting hologram"
+            },
+            {
+              "ts": "09:47:09",
+              "type": "log",
+              "msg": "FaceKom hologram screen appeared"
+            },
+            {
+              "ts": "09:47:09",
+              "type": "screen",
+              "msg": "IdCardViewController"
+            },
+            {
+              "ts": "09:47:09",
+              "type": "screen",
+              "msg": "SelfServiceViewController"
+            },
+            {
+              "ts": "09:47:09",
+              "type": "screen",
+              "msg": "HologramViewController"
+            },
+            {
+              "ts": "09:47:09",
+              "type": "log",
+              "msg": "FaceKom WebRTC started"
+            },
+            {
+              "ts": "09:47:42",
+              "type": "log",
+              "msg": "FaceKom nextStep: custom(type: \"id-back-video\", data: FaceKomSDK.FKSelfService.Step.SData(retry: Optional(false), isRequired: true, additionalData: nil, availableStreamIDs: nil, maxRetryNumber: nil))"
+            },
+            {
+              "ts": "09:47:55",
+              "type": "log",
+              "msg": "FaceKom hologram idBackReady, requesting next step"
+            },
+            {
+              "ts": "09:47:55",
+              "type": "error",
+              "msg": "FaceKom failed state: Optional({\nreason = \"incomplete-hologram-video\";\n})"
+            },
+            {
+              "ts": "09:47:55",
+              "type": "log",
+              "msg": "FaceKom session ended, report early"
+            },
+            {
+              "ts": "09:47:55",
+              "type": "error",
+              "msg": "FaceKom nextStep: end(status: \"failed\", additionalData: Optional({\nreason = \"incomplete-hologram-video\";\n}))"
+            },
+            {
+              "ts": "09:47:55",
+              "type": "error",
+              "msg": "FaceKom failed state: Optional({\nreason = \"incomplete-hologram-video\";\n})"
+            },
+            {
+              "ts": "09:47:55",
+              "type": "error",
+              "msg": "Facekom végzett failed(title: nil, subtitle: nil, message: nil) státusszal."
+            },
+            {
+              "ts": "09:47:55",
+              "type": "log-ok",
+              "msg": "FaceKom status changed: disconnected"
+            },
+            {
+              "ts": "09:47:55",
+              "type": "log-ok",
+              "msg": "FaceKom status changed: disconnected"
+            },
+            {
+              "ts": "09:47:55",
+              "type": "log",
+              "msg": "FaceKom stopStream"
+            },
+            {
+              "ts": "09:47:56",
+              "type": "screen",
+              "msg": "FinishViewController"
+            },
+            {
+              "ts": "09:47:59",
+              "type": "log",
+              "msg": "FaceKom finished with type: reject"
+            },
+            {
+              "ts": "09:47:59",
+              "type": "log",
+              "msg": "FaceKom user initiated closing from: end, isAlreadyClosed: true"
+            },
+            {
+              "ts": "09:48:00",
+              "type": "screen",
+              "msg": "LoginStartScreen"
+            },
+            {
+              "ts": "09:48:06",
+              "type": "screen",
+              "msg": "LoginSelectorScreen"
+            },
+            {
+              "ts": "09:48:32",
+              "type": "screen",
+              "msg": "AuthNoticeScreen"
+            },
+            {
+              "ts": "09:49:31",
+              "type": "screen",
+              "msg": "LoginStartScreen"
+            },
+            {
+              "ts": "09:49:31",
+              "type": "screen",
+              "msg": "VideoUserAgreementsScreen"
+            },
+            {
+              "ts": "09:49:33",
+              "type": "screen",
+              "msg": "VideoAssistanceScreen"
+            },
+            {
+              "ts": "09:49:49",
+              "type": "screen",
+              "msg": "AssistanceAwareScreen"
+            },
+            {
+              "ts": "09:49:51",
+              "type": "log",
+              "msg": "FaceKom started from: Logged out videoId"
+            },
+            {
+              "ts": "09:49:51",
+              "type": "log",
+              "msg": "FaceKom started with assistance: true"
+            },
+            {
+              "ts": "09:49:51",
+              "type": "screen",
+              "msg": "VideoIntroScreen"
+            },
+            {
+              "ts": "09:50:04",
+              "type": "log-ok",
+              "msg": "FaceKom ID Verified, document type: id-card"
+            },
+            {
+              "ts": "09:50:04",
+              "type": "screen",
+              "msg": "IdVerificationScreen"
+            },
+            {
+              "ts": "09:50:06",
+              "type": "log",
+              "msg": "FaceKom SelfService started"
+            },
+            {
+              "ts": "09:50:06",
+              "type": "log-ok",
+              "msg": "FaceKom getSettings success"
+            },
+            {
+              "ts": "09:50:06",
+              "type": "log",
+              "msg": "FaceKom status changed: connecting"
+            },
+            {
+              "ts": "09:50:06",
+              "type": "log-ok",
+              "msg": "FaceKom connectSocket success"
+            },
+            {
+              "ts": "09:50:06",
+              "type": "log-ok",
+              "msg": "FaceKom status changed: connected"
+            },
+            {
+              "ts": "09:50:06",
+              "type": "log-ok",
+              "msg": "Facekom flow successfully started, Listening..."
+            },
+            {
+              "ts": "09:50:06",
+              "type": "log-ok",
+              "msg": "FaceKom auth success"
+            },
+            {
+              "ts": "09:50:06",
+              "type": "log",
+              "msg": "FaceKom nextStep: custom(type: \"voice-liveness-check\", data: FaceKomSDK.FKSelfService.Step.SData(retry: Optional(false), isRequired: true, additionalData: Optional([\"voiceLivenessCheckNumber\": 0045, \"startVideo\": 1]), availableStreamIDs: nil, maxRetryNumber: nil))"
+            },
+            {
+              "ts": "09:50:06",
+              "type": "log",
+              "msg": "FaceKom capture consent shown"
+            },
+            {
+              "ts": "09:50:06",
+              "type": "screen",
+              "msg": "SelfServiceViewController"
+            },
+            {
+              "ts": "09:50:31",
+              "type": "log",
+              "msg": "FaceKom capture consent accepted"
+            },
+            {
+              "ts": "09:50:31",
+              "type": "screen",
+              "msg": "SelfieViewController"
+            },
+            {
+              "ts": "09:50:31",
+              "type": "log",
+              "msg": "FaceKom WebRTC started"
+            },
+            {
+              "ts": "09:50:33",
+              "type": "log",
+              "msg": "FaceKom handleNewMessageStep: detection:status:face, currentStep: voice-liveness-check"
+            },
+            {
+              "ts": "09:50:33",
+              "type": "log",
+              "msg": "FaceKom consent voice: nil, face: Optional(eSzigno.MessageStep.faceDetection)"
+            },
+            {
+              "ts": "09:50:33",
+              "type": "log-ok",
+              "msg": "FaceKom -> StepMessage: task(step: \"voice-liveness-check\", data: FaceKomSDK.FKSelfService.StepMessageDataTask(instruction: \"detection:status:face\", message: Optional(\"success\")))"
+            },
+            {
+              "ts": "09:50:34",
+              "type": "log",
+              "msg": "FaceKom status changed: connecting"
+            },
+            {
+              "ts": "09:50:34",
+              "type": "log",
+              "msg": "FaceKom status changed: connecting"
+            },
+            {
+              "ts": "09:50:35",
+              "type": "log-ok",
+              "msg": "FaceKom status changed: connected"
+            },
+            {
+              "ts": "09:50:35",
+              "type": "log-ok",
+              "msg": "FaceKom status changed: connected"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
