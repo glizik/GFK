@@ -1,8 +1,8 @@
 rank,issue_name,nserror_domain,nserror_code,issue_id,variants_total,events_total,users_total,processed_events,analysed_events,last_scraped
-1,hu.microsec.eszigno.mobile.SelfServiceRuntimeError (30803),hu.microsec.eszigno.mobile.SelfServiceRuntimeError,30803,4966be620a4dc2d6ab6e89f2ada03ad1,,221,166,454,,2026-12-07T09:22:15.664Z
-2,FaceKom handleFlow (0),FaceKom handleFlow,0,84aa5f3ba2ddf1319562d8c3251f336b,,92,79,188,,2026-12-07T09:22:15.664Z
-3,hu.microsec.eszigno.mobile.SelfServiceRuntimeError (30802),hu.microsec.eszigno.mobile.SelfServiceRuntimeError,30802,375f541612241dfd5d28d6971006722b,,60,50,113,,2026-12-07T09:22:15.664Z
-4,FaceKom stopAndClear (0),FaceKom stopAndClear,0,1a18a78cdd74412d791e86041df037b2,,30,27,62,,2026-12-07T09:22:15.664Z
-5,FaceKomSDK.FaceKomError (36),FaceKomSDK.FaceKomError,36,3a7315d7d93848e2fa2fb5f0af3b38c3,,21,19,42,,2026-12-07T09:22:15.664Z
-6,FaceKomSDK.FaceKomError (43),FaceKomSDK.FaceKomError,43,dd55bbacfca7e22c4e8203b9a3e2d848,,2,1,5,,2026-12-07T09:22:15.664Z
-7,FaceKomSDK.FaceKomError (3),FaceKomSDK.FaceKomError,3,523c0f1b6d8d64eafe61b915701c9cf1,,1,1,6,,2026-12-07T09:22:15.664Z
+1,hu.microsec.eszigno.mobile.SelfServiceRuntimeError (30803),hu.microsec.eszigno.mobile.SelfServiceRuntimeError,30803,4966be620a4dc2d6ab6e89f2ada03ad1,,273,202,506,,2026-12-08T13:59:16.385Z
+2,FaceKom handleFlow (0),FaceKom handleFlow,0,84aa5f3ba2ddf1319562d8c3251f336b,,110,95,206,,2026-12-08T13:59:16.385Z
+3,hu.microsec.eszigno.mobile.SelfServiceRuntimeError (30802),hu.microsec.eszigno.mobile.SelfServiceRuntimeError,30802,375f541612241dfd5d28d6971006722b,,74,59,127,,2026-12-08T13:59:16.385Z
+4,FaceKom stopAndClear (0),FaceKom stopAndClear,0,1a18a78cdd74412d791e86041df037b2,,39,34,71,,2026-12-08T13:59:16.385Z
+5,FaceKomSDK.FaceKomError (36),FaceKomSDK.FaceKomError,36,3a7315d7d93848e2fa2fb5f0af3b38c3,,30,26,51,,2026-12-08T13:59:16.385Z
+6,FaceKomSDK.FaceKomError (3),FaceKomSDK.FaceKomError,3,523c0f1b6d8d64eafe61b915701c9cf1,,5,4,10,,2026-12-08T13:59:16.385Z
+7,FaceKomSDK.FaceKomError (43),FaceKomSDK.FaceKomError,43,dd55bbacfca7e22c4e8203b9a3e2d848,,2,1,5,,2026-12-08T13:59:16.385Z
